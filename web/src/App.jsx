@@ -40,7 +40,7 @@ export default function App() {
 
   useEffect(() => {
     document.title = "MAS TECH & ELALAMIA"
-    document.querySelector("link[rel=icon]")?.setAttribute("href", c.icon)
+    document.querySelector("link[rel=icon]")?.setAttribute("href", `/favicon-${c.id}.png`)
   }, [c, lang])
 
   useEffect(() => {
