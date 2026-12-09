@@ -1,0 +1,28 @@
+export const ui = {
+  ar: {
+    nav: { home: 'الرئيسية', about: 'من نحن', services: 'خدماتنا', projects: 'أعمالنا', contact: 'تواصل معنا' },
+    cta: 'اطلب معاينة',
+    aboutTitle: 'من نحن',
+    servicesTitle: 'خدماتنا',
+    brandsTitle: 'الماركات اللي بنتعامل معاها',
+    projectsTitle: 'معرض أعمالنا',
+    contactTitle: 'تواصل معنا',
+    form: { name: 'الاسم', phone: 'رقم التليفون', message: 'محتاج إيه؟', send: 'ابعت على واتساب' },
+    rights: 'جميع الحقوق محفوظة',
+    switchTo: 'انتقل إلى',
+    langBtn: 'EN',
+  },
+  en: {
+    nav: { home: 'Home', about: 'About', services: 'Services', projects: 'Projects', contact: 'Contact' },
+    cta: 'Book a visit',
+    aboutTitle: 'About Us',
+    servicesTitle: 'Our Services',
+    brandsTitle: 'Brands we work with',
+    projectsTitle: 'Our Projects',
+    contactTitle: 'Contact Us',
+    form: { name: 'Name', phone: 'Phone number', message: 'How can we help?', send: 'Send via WhatsApp' },
+    rights: 'All rights reserved',
+    switchTo: 'Switch to',
+    langBtn: 'ع',
+  },
+}
