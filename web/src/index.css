@@ -318,3 +318,28 @@ a.info:hover { border-color: var(--primary); transform: translateX(-4px); }
 [data-theme='dark'] .map iframe { filter: invert(.9) hue-rotate(180deg) saturate(.8); }
 .map-btn { position: absolute; bottom: 12px; inset-inline-start: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px; background: var(--surface); color: var(--text); font-weight: 700; font-size: .85rem; box-shadow: var(--shadow); transition: .2s; }
 .map-btn:hover { color: var(--primary); transform: translateY(-2px); }
+
+/* Instagram button (footer) */
+.social.social-ig {
+  width: auto;
+  height: auto;
+  padding: 10px 18px;
+  gap: 8px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  border: none;
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  box-shadow: 0 8px 20px -8px #dc274399;
+  transition: transform .2s, box-shadow .2s;
+}
+.social.social-ig:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -8px #dc2743cc;
+  color: #fff;
+}
+.social.social-ig svg { color: #fff; stroke: #fff; }

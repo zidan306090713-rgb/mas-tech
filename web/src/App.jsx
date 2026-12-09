@@ -360,7 +360,7 @@ export default function App() {
               <span>{tr(c.address)}</span>
               <div className="socials">
                 {c.social.facebook && <a className="social" href={c.social.facebook} target="_blank" rel="noreferrer" aria-label="Facebook"><Icon n="facebook" s={18} /></a>}
-                {c.social.instagram && <a className="social" href={c.social.instagram} target="_blank" rel="noreferrer" aria-label="Instagram"><Icon n="instagram" s={18} /></a>}
+                {c.social.instagram && <a className="social social-ig" href={c.social.instagram} target="_blank" rel="noreferrer" aria-label="Instagram"><Icon n="instagram" s={22} /><span>Instagram</span></a>}
               </div>
             </div>
           </div>
