@@ -39,7 +39,8 @@ export default function App() {
   }, [theme])
 
   useEffect(() => {
-    document.title = `${c.name} | ${c.tagline[lang]}`
+    document.title = "MAS TECH & ELALAMIA"
+    document.querySelector("link[rel=icon]")?.setAttribute("href", c.icon)
   }, [c, lang])
 
   useEffect(() => {
