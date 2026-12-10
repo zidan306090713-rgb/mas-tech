@@ -8,7 +8,8 @@
 
 ## Project
 - Portfolio site for an air-conditioning / contracting company with TWO brands on ONE page:
-  MAS TECH (default) and ELALAMIA (spelled exactly like this). A switcher at the top flips between them.
+  MAS TECH and ELALAMIA (spelled exactly like this). A switcher at the top flips between them.
+- Defaults (chosen by the user, keep them): the site opens on ELALAMIA (unless `?c=mastech`) in the light theme.
 - Bilingual Arabic + English (RTL/LTR toggle), dark/light mode saved in localStorage.
 - Stack: Vite + React, plain CSS. App lives in `web/`.
 - All content: `web/src/data/companies.js` — every text is `{ ar, en }`. UI strings: `web/src/i18n.js`.

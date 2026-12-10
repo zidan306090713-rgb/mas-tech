@@ -77,9 +77,14 @@ export const isValidEmail = (s) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)
 // ---------- Images ----------
 
 export const MAX_IMAGE_BYTES = 5 * 1024 * 1024
+export const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp']
+// Original photo before compression (phone photos can be big; they get resized to < 5 MB)
+const MAX_ORIGINAL_BYTES = 25 * 1024 * 1024
 
 // Resize to max 1600px and convert to webp (or jpeg if the browser can't make webp).
 export async function compressImage(file, maxSide = 1600) {
+  if (!ALLOWED_IMAGE_TYPES.includes(file.type)) throw new Error('unsupported')
+  if (file.size > MAX_ORIGINAL_BYTES) throw new Error('too-big')
   let bmp
   try {
     bmp = await createImageBitmap(file)

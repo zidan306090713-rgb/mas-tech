@@ -200,7 +200,7 @@ function Dashboard({ email, onSignOut }) {
             aria-label={theme === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي'}>
             <Icon n={theme === 'dark' ? 'sun' : 'moon'} s={18} />
           </button>
-          <a className="adm-btn adm-btn-ghost" href={`/?c=${companyId}`} target="_blank" rel="noreferrer">افتح الموقع ↗</a>
+          <a className="adm-btn adm-btn-ghost" href={`/?c=${companyId}`} target="_blank" rel="noopener noreferrer">افتح الموقع ↗</a>
           <button className="adm-btn adm-btn-ghost" onClick={onSignOut}>خروج</button>
         </div>
       </header>

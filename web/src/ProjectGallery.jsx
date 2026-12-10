@@ -61,7 +61,7 @@ function Lightbox({ project, tr, lang, txt, onClose }) {
   const touchX = useRef(null)
   const latest = useRef({})
   const go = (d) => setI((x) => (x + d + n) % n)
-  latest.current = { go, onClose, rtl }
+  useEffect(() => { latest.current = { go, onClose, rtl } })
 
   // Keyboard, scroll lock, focus (set once while open)
   useEffect(() => {

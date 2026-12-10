@@ -67,7 +67,9 @@ export async function fetchSiteData() {
 export function readCache() {
   try {
     const data = JSON.parse(localStorage.getItem(CACHE_KEY))
-    if (!data || !Object.keys(fallback).every((id) => data[id]?.name)) return null
+    const ok = (x) => x?.name && typeof x.phone === 'string' && typeof x.whatsapp === 'string' &&
+      Array.isArray(x.stats) && Array.isArray(x.services) && Array.isArray(x.projects) && Array.isArray(x.brands)
+    if (!data || !Object.keys(fallback).every((id) => ok(data[id]))) return null
     // logo / icon / colors always come from the current code, not the cache
     for (const id of Object.keys(fallback)) {
       const { logo, icon, colors } = fallback[id]

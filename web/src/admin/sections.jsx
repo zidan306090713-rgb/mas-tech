@@ -1,4 +1,4 @@
-import { photosFromRow } from './GalleryField'
+import { photosFromRow } from './photos'
 import ListEditor from './ListEditor'
 import { BiField, IconPicker, TextField } from './fields'
 

@@ -8,6 +8,10 @@ import ProjectsGrid from './ProjectGallery'
 
 const params = new URLSearchParams(window.location.search)
 
+// Links that come from the database: allow only http(s), never javascript: etc.
+const safeHttp = (u) => (typeof u === 'string' && /^https?:\/\//i.test(u.trim()) ? u.trim() : '')
+const isLang = (l) => l === 'ar' || l === 'en'
+
 const initialTheme = () => {
   const saved = localStorage.getItem('theme')
   if (saved) return saved
@@ -38,7 +42,7 @@ export default function App() {
 
 function Site({ companies }) {
   const [companyId, setCompanyId] = useState(() => (companies[params.get('c')] ? params.get('c') : 'elalamia'))
-  const [lang, setLang] = useState(() => params.get('lang') || localStorage.getItem('lang') || 'ar')
+  const [lang, setLang] = useState(() => [params.get('lang'), localStorage.getItem('lang')].find(isLang) || 'ar')
   const [theme, setTheme] = useState(initialTheme)
   const [flipping, setFlipping] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -50,6 +54,8 @@ function Site({ companies }) {
   const tr = (obj) => obj[lang]
   const wa = `https://wa.me/${c.whatsapp}`
   const phoneLocal = '0' + c.phone.slice(2)
+  const facebook = safeHttp(c.social?.facebook)
+  const instagram = safeHttp(c.social?.instagram)
   const mapLink = c.location ? `https://www.google.com/maps?q=${c.location.lat},${c.location.lng}` : ''
 
   useEffect(() => {
@@ -104,7 +110,7 @@ function Site({ companies }) {
     e.preventDefault()
     const f = new FormData(e.target)
     const msg = `${t.form.name}: ${f.get('name')}\n${t.form.phone}: ${f.get('phone')}\n${f.get('message')}`
-    window.open(`${wa}?text=${encodeURIComponent(msg)}`, '_blank')
+    window.open(`${wa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer')
   }
 
   const delay = (i, step = 90) => ({ '--d': `${i * step}ms` })
@@ -126,7 +132,7 @@ function Site({ companies }) {
             {Object.entries(t.nav).map(([id, label]) => (
               <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>{label}</a>
             ))}
-            <a className="btn btn-primary nav-cta" href={wa} target="_blank" rel="noreferrer">{t.cta}</a>
+            <a className="btn btn-primary nav-cta" href={wa} target="_blank" rel="noopener noreferrer">{t.cta}</a>
           </nav>
 
           <div className="actions">
@@ -182,7 +188,7 @@ function Site({ companies }) {
               <p className="hero-tagline">{tr(c.headline)} <span className="grad">{tr(c.highlight)}</span></p>
               <p className="lead">{tr(c.intro)}</p>
               <div className="hero-btns">
-                <a className="btn btn-primary" href={wa} target="_blank" rel="noreferrer">
+                <a className="btn btn-primary" href={wa} target="_blank" rel="noopener noreferrer">
                   {t.cta} <span className="arrow"><Icon n="arrow" s={18} /></span>
                 </a>
                 <a className="btn btn-ghost" href="#projects">{t.viewWork}</a>
@@ -309,7 +315,7 @@ function Site({ companies }) {
                 <p>{t.ctaText}</p>
               </div>
               <div className="cta-btns">
-                <a className="btn btn-light" href={wa} target="_blank" rel="noreferrer"><Icon n="whatsapp" s={20} />{t.whatsapp}</a>
+                <a className="btn btn-light" href={wa} target="_blank" rel="noopener noreferrer"><Icon n="whatsapp" s={20} />{t.whatsapp}</a>
                 <a className="btn btn-outline-light" href={`tel:+${c.phone}`}><Icon n="phone" s={18} />{t.callUs}</a>
               </div>
             </div>
@@ -334,7 +340,7 @@ function Site({ companies }) {
                     <div><small>{t.email}</small><strong>{c.email}</strong></div>
                   </a>
                 )}
-                <a className="info" href={mapLink || undefined} target="_blank" rel="noreferrer">
+                <a className="info" href={mapLink || undefined} target="_blank" rel="noopener noreferrer">
                   <span className="info-icon"><Icon n="pin" /></span>
                   <div><small>{t.address}</small><strong>{tr(c.address)}</strong></div>
                 </a>
@@ -348,7 +354,7 @@ function Site({ companies }) {
                     referrerPolicy="no-referrer-when-downgrade"
                     allowFullScreen
                   />
-                  <a className="map-btn" href={mapLink} target="_blank" rel="noreferrer"><Icon n="pin" s={16} />{t.openMap}</a>
+                  <a className="map-btn" href={mapLink} target="_blank" rel="noopener noreferrer"><Icon n="pin" s={16} />{t.openMap}</a>
                 </div>
               )}
             </div>
@@ -379,8 +385,8 @@ function Site({ companies }) {
               {c.email && <a href={`mailto:${c.email}`}>{c.email}</a>}
               <span>{tr(c.address)}</span>
               <div className="socials">
-                {c.social.facebook && <a className="social" href={c.social.facebook} target="_blank" rel="noreferrer" aria-label="Facebook"><Icon n="facebook" s={18} /></a>}
-                {c.social.instagram && <a className="social social-ig" href={c.social.instagram} target="_blank" rel="noreferrer" aria-label="Instagram"><Icon n="instagram" s={22} /><span>Instagram</span></a>}
+                {facebook && <a className="social" href={facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><Icon n="facebook" s={18} /></a>}
+                {instagram && <a className="social social-ig" href={instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Icon n="instagram" s={22} /><span>Instagram</span></a>}
               </div>
             </div>
           </div>
@@ -388,7 +394,7 @@ function Site({ companies }) {
         </footer>
       </main>
 
-      <a className="wa-float" href={wa} target="_blank" rel="noreferrer" aria-label="WhatsApp">
+      <a className="wa-float" href={wa} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
         <Icon n="whatsapp" s={28} />
       </a>
     </div>

@@ -2,7 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { supabase, imageUrl, IMAGES_BUCKET } from '../lib/supabase'
 import { Icon } from '../icons'
 import { Section } from './fields'
-import GalleryField, { revokePhotos } from './GalleryField'
+import GalleryField from './GalleryField'
+import { revokePhotos } from './photos'
 import { useDirtyFlag, useToast, sameJson } from './state'
 import { arabicError, compressImage, extFor } from './utils'
 
@@ -271,7 +272,7 @@ function ItemCard({ config, row, index, count, companyId, nextOrder, moving, onM
               : <div className="adm-image-empty"><Icon n="building" s={40} /><span>مفيش صورة</span></div>}
           </div>
           <div className="adm-image-actions">
-            <input ref={fileInput} type="file" accept="image/jpeg,image/png,image/webp,image/*" hidden
+            <input ref={fileInput} type="file" accept="image/jpeg,image/png,image/webp" hidden
               onChange={(e) => pickImage(e.target.files?.[0])} />
             <button type="button" className="adm-btn adm-btn-ghost" disabled={preparing || saving}
               onClick={() => fileInput.current?.click()}>

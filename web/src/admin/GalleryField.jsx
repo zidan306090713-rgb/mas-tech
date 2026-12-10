@@ -4,13 +4,6 @@ import { compressImage } from './utils'
 import { useToast } from './state'
 import './gallery-admin.css'
 
-// Row from Supabase -> list of photos for the editor (old rows only have image_path)
-export const photosFromRow = (r) =>
-  (r.images?.length ? r.images : r.image_path ? [r.image_path] : [])
-    .map((path) => ({ key: path, path, file: null, preview: null }))
-
-export const revokePhotos = (list) => list?.forEach((p) => p.preview && URL.revokeObjectURL(p.preview))
-
 /*
   Photo gallery editor. photos = [{ key, path, file, preview }]
   path = already in Storage, file = new photo (uploaded on save).
@@ -95,7 +88,7 @@ export default function GalleryField({ photos, onChange, disabled, onBusy }) {
           {left > 0 ? `جاري تجهيز ${left}…` : 'ضيف صور'}
         </button>
       </div>
-      <input ref={input} type="file" accept="image/jpeg,image/png,image/webp,image/*" multiple hidden
+      <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" multiple hidden
         onChange={(e) => add(e.target.files)} />
       {photos.length > 0 && <small className="adm-hint">{photos.length} صورة</small>}
     </div>
