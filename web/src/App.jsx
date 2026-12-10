@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
-import { companies } from './data/companies'
+import { companies as fallbackCompanies } from './data/companies'
+import { fetchSiteData, readCache, writeCache } from './data/siteData'
+import { supabase } from './lib/supabase'
 import { ui } from './i18n'
 import { Icon } from './icons'
 
@@ -8,11 +10,33 @@ const params = new URLSearchParams(window.location.search)
 const initialTheme = () => {
   const saved = localStorage.getItem('theme')
   if (saved) return saved
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  return 'light'
 }
 
+// Content source: Supabase -> cached copy -> companies.js (never shows an error to the visitor)
 export default function App() {
-  const [companyId, setCompanyId] = useState(() => (companies[params.get('c')] ? params.get('c') : 'mastech'))
+  const [data, setData] = useState(() => readCache() || (supabase ? null : fallbackCompanies))
+
+  useEffect(() => {
+    let alive = true
+    fetchSiteData().then((fresh) => {
+      if (!alive) return
+      if (fresh) {
+        setData(fresh)
+        writeCache(fresh)
+      } else {
+        setData((prev) => prev || fallbackCompanies)
+      }
+    })
+    return () => { alive = false }
+  }, [])
+
+  if (!data) return <div className="splash" aria-busy="true"><span className="splash-spinner" /></div>
+  return <Site companies={data} />
+}
+
+function Site({ companies }) {
+  const [companyId, setCompanyId] = useState(() => (companies[params.get('c')] ? params.get('c') : 'elalamia'))
   const [lang, setLang] = useState(() => params.get('lang') || localStorage.getItem('lang') || 'ar')
   const [theme, setTheme] = useState(initialTheme)
   const [flipping, setFlipping] = useState(false)
@@ -151,9 +175,10 @@ export default function App() {
 
           <div className="container hero-grid">
             <div className="hero-copy">
-              <h1>
-                {tr(c.headline)} <span className="grad">{tr(c.highlight)}</span>
+              <h1 className="brand-title">
+                <span className="grad">{c.name}</span>
               </h1>
+              <p className="hero-tagline">{tr(c.headline)} <span className="grad">{tr(c.highlight)}</span></p>
               <p className="lead">{tr(c.intro)}</p>
               <div className="hero-btns">
                 <a className="btn btn-primary" href={wa} target="_blank" rel="noreferrer">
@@ -172,20 +197,24 @@ export default function App() {
               <span className="ring r1" />
               <span className="ring r2" />
               <div className="emblem"><img src={c.icon} alt={c.name} /></div>
-              <div className="float-card fc1">
-                <span className="fc-icon"><Icon n="clock" s={20} /></span>
-                <div><strong>{c.stats[0].value}</strong><small>{tr(c.stats[0].label)}</small></div>
-              </div>
-              <div className="float-card fc2">
-                <span className="fc-icon alt"><Icon n="check" s={20} /></span>
-                <div><strong>{c.stats[1].value}</strong><small>{tr(c.stats[1].label)}</small></div>
-              </div>
+              {c.stats[0] && (
+                <div className="float-card fc1">
+                  <span className="fc-icon"><Icon n="clock" s={20} /></span>
+                  <div><strong>{c.stats[0].value}</strong><small>{tr(c.stats[0].label)}</small></div>
+                </div>
+              )}
+              {c.stats[1] && (
+                <div className="float-card fc2">
+                  <span className="fc-icon alt"><Icon n="check" s={20} /></span>
+                  <div><strong>{c.stats[1].value}</strong><small>{tr(c.stats[1].label)}</small></div>
+                </div>
+              )}
             </div>
           </div>
         </section>
 
         {/* ===== Brands marquee ===== */}
-        <div className="brands-strip">
+        {c.brands.length > 0 && <div className="brands-strip">
           <p className="brands-title">{t.brandsTitle}</p>
           <div className="marquee" dir="ltr">
             <div className="marquee-track">
@@ -194,7 +223,7 @@ export default function App() {
               ))}
             </div>
           </div>
-        </div>
+        </div>}
 
         {/* ===== About ===== */}
         <section id="about" className="section">
@@ -271,7 +300,7 @@ export default function App() {
                 <article className={`project reveal ${i === 0 ? 'featured' : ''}`} style={delay(i)} key={i}>
                   {p.image
                     ? <img src={p.image} alt={tr(p.title)} loading="lazy" />
-                    : <div className="project-ph"><Icon n={c.services[i % c.services.length].icon} s={i === 0 ? 96 : 64} /></div>}
+                    : <div className="project-ph"><Icon n={c.services.length ? c.services[i % c.services.length].icon : 'building'} s={i === 0 ? 96 : 64} /></div>}
                   <div className="project-overlay">
                     <span className="tag">{tr(p.category)}</span>
                     <h3>{tr(p.title)}</h3>
@@ -310,10 +339,12 @@ export default function App() {
                   <span className="info-icon"><Icon n="phone" /></span>
                   <div><small>{t.phone}</small><strong dir="ltr">{phoneLocal}</strong></div>
                 </a>
-                <a className="info" href={`mailto:${c.email}`}>
-                  <span className="info-icon"><Icon n="mail" /></span>
-                  <div><small>{t.email}</small><strong>{c.email}</strong></div>
-                </a>
+                {c.email && (
+                  <a className="info" href={`mailto:${c.email}`}>
+                    <span className="info-icon"><Icon n="mail" /></span>
+                    <div><small>{t.email}</small><strong>{c.email}</strong></div>
+                  </a>
+                )}
                 <a className="info" href={mapLink || undefined} target="_blank" rel="noreferrer">
                   <span className="info-icon"><Icon n="pin" /></span>
                   <div><small>{t.address}</small><strong>{tr(c.address)}</strong></div>
@@ -356,7 +387,7 @@ export default function App() {
             <div>
               <h4>{t.nav.contact}</h4>
               <a href={`tel:+${c.phone}`} dir="ltr">{phoneLocal}</a>
-              <a href={`mailto:${c.email}`}>{c.email}</a>
+              {c.email && <a href={`mailto:${c.email}`}>{c.email}</a>}
               <span>{tr(c.address)}</span>
               <div className="socials">
                 {c.social.facebook && <a className="social" href={c.social.facebook} target="_blank" rel="noreferrer" aria-label="Facebook"><Icon n="facebook" s={18} /></a>}
