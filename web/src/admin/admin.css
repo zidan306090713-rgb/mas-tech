@@ -6,6 +6,10 @@
 }
 .adm-dash { min-height: 100vh; }
 
+/* Keep focused/scrolled-to fields clear of the sticky header and the save bar */
+html:has(.adm-dash) { scroll-padding-top: 90px; }
+html:has(.adm-savebar) { scroll-padding-bottom: 150px; }
+
 /* ---- Buttons ---- */
 .adm-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;

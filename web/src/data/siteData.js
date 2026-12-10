@@ -30,7 +30,8 @@ function toCompany(row, stats, services, projects) {
     stats: own(stats).map((s) => ({ value: s.value, label: bi(s, 'label') })),
     services: own(services).map((s) => ({ icon: s.icon, title: bi(s, 'title'), text: bi(s, 'text') })),
     projects: own(projects).map((p) => ({
-      image: imageUrl(p.image_path),
+      image: imageUrl(p.images?.[0] || p.image_path),
+      images: (p.images?.length ? p.images : p.image_path ? [p.image_path] : []).map(imageUrl),
       title: bi(p, 'title'),
       category: bi(p, 'category'),
     })),

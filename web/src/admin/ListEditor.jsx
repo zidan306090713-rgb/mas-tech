@@ -2,18 +2,33 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { supabase, imageUrl, IMAGES_BUCKET } from '../lib/supabase'
 import { Icon } from '../icons'
 import { Section } from './fields'
+import GalleryField, { revokePhotos } from './GalleryField'
 import { useDirtyFlag, useToast, sameJson } from './state'
 import { arabicError, compressImage, extFor } from './utils'
 
 /*
   Generic editor for a list table (stats / services / projects).
   config = {
-    table, title, hint, addLabel, emptyText, hasImage,
+    table, title, hint, addLabel, emptyText,
+    hasImage   -> one photo per item (image_path)
+    hasGallery -> many photos per item (images[], cover = images[0], image_path kept in sync)
     empty(): draft, fromRow(row): draft, toRow(draft): columns,
     validate(draft): error text | null, label(draft): card title,
     Fields: ({ draft, set }) => JSX
   }
 */
+
+// Every Storage path a row points to (single photo and/or gallery)
+const storedPaths = (r) => (r ? [...new Set([...(r.images || []), r.image_path].filter(Boolean))] : [])
+
+const uploadOne = async (companyId, file) => {
+  const path = `${companyId}/${crypto.randomUUID()}.${extFor(file)}`
+  const up = await supabase.storage.from(IMAGES_BUCKET)
+    .upload(path, file, { contentType: file.type, cacheControl: '31536000', upsert: false })
+  if (up.error) throw up.error
+  return path
+}
+
 export default function ListEditor({ config, companyId }) {
   const toast = useToast()
   const [rows, setRows] = useState(null)
@@ -101,18 +116,25 @@ export default function ListEditor({ config, companyId }) {
 function ItemCard({ config, row, index, count, companyId, nextOrder, moving, onMove, onChanged, onCancelNew }) {
   const toast = useToast()
   const isNew = !row
+  const hasGallery = !!config.hasGallery
   const original = useMemo(() => (row ? config.fromRow(row) : config.empty()), [row, config])
   const [draft, setDraft] = useState(original)
   const [saving, setSaving] = useState(false)
   const [preparing, setPreparing] = useState(false)
   const fileInput = useRef(null)
 
-  const dirty = !sameJson(config.toRow(draft), config.toRow(original)) || !!draft.file
+  const newPhotos = hasGallery && draft.photos.some((p) => p.file)
+  const dirty = !sameJson(config.toRow(draft), config.toRow(original)) || !!draft.file || newPhotos
   useDirtyFlag(`${config.table}:${row?.id || 'new'}`, dirty)
 
   const set = (patch) => setDraft((d) => ({ ...d, ...patch }))
+  const setPhotos = (fn) => setDraft((d) => ({ ...d, photos: fn(d.photos) }))
 
   const clearPreview = () => { if (draft.preview) URL.revokeObjectURL(draft.preview) }
+  const clearAll = () => {
+    clearPreview()
+    if (hasGallery) revokePhotos(draft.photos)
+  }
 
   const pickImage = async (file) => {
     if (!file) return
@@ -140,16 +162,27 @@ function ItemCard({ config, row, index, count, companyId, nextOrder, moving, onM
     const problem = config.validate(draft)
     if (problem) return toast(problem, 'error')
     setSaving(true)
-    let uploaded = null
+    const uploaded = []
     try {
       const cols = config.toRow(draft)
 
       if (config.hasImage && draft.file) {
-        uploaded = `${companyId}/${crypto.randomUUID()}.${extFor(draft.file)}`
-        const up = await supabase.storage.from(IMAGES_BUCKET)
-          .upload(uploaded, draft.file, { contentType: draft.file.type, cacheControl: '31536000', upsert: false })
-        if (up.error) throw up.error
-        cols.image_path = uploaded
+        const path = await uploadOne(companyId, draft.file)
+        uploaded.push(path)
+        cols.image_path = path
+      }
+
+      if (hasGallery) {
+        const settled = await Promise.allSettled(draft.photos.map(async (ph) => {
+          if (!ph.file) return ph.path
+          const path = await uploadOne(companyId, ph.file)
+          uploaded.push(path)
+          return path
+        }))
+        const failed = settled.find((r) => r.status === 'rejected')
+        if (failed) throw failed.reason
+        cols.images = settled.map((r) => r.value)
+        cols.image_path = cols.images[0] || null
       }
 
       const res = isNew
@@ -158,19 +191,22 @@ function ItemCard({ config, row, index, count, companyId, nextOrder, moving, onM
       if (res.error) throw res.error
       if (!res.data?.length) throw new Error('permission')
 
-      // Old photo replaced or removed -> delete it from Storage
-      const oldPath = row?.image_path
-      if (config.hasImage && oldPath && oldPath !== cols.image_path) {
-        const rm = await supabase.storage.from(IMAGES_BUCKET).remove([oldPath])
-        if (rm.error) console.warn('[admin] could not delete old image', oldPath, rm.error)
+      // Photos replaced or removed -> delete them from Storage
+      if (config.hasImage || hasGallery) {
+        const keep = storedPaths(cols)
+        const stale = storedPaths(row).filter((p) => !keep.includes(p))
+        if (stale.length) {
+          const rm = await supabase.storage.from(IMAGES_BUCKET).remove(stale)
+          if (rm.error) console.warn('[admin] could not delete old images', stale, rm.error)
+        }
       }
 
-      clearPreview()
+      clearAll()
       setDraft(config.fromRow(res.data[0]))
       toast(isNew ? 'اتضاف ✓' : 'اتحفظ ✓')
       onChanged()
     } catch (e) {
-      if (uploaded) await supabase.storage.from(IMAGES_BUCKET).remove([uploaded])
+      if (uploaded.length) await supabase.storage.from(IMAGES_BUCKET).remove(uploaded)
       toast(arabicError(e), 'error')
     } finally {
       setSaving(false)
@@ -178,13 +214,13 @@ function ItemCard({ config, row, index, count, companyId, nextOrder, moving, onM
   }
 
   const undo = () => {
-    clearPreview()
+    clearAll()
     setDraft(original)
   }
 
   const remove = async () => {
     if (isNew) {
-      clearPreview()
+      clearAll()
       return onCancelNew()
     }
     const name = config.label(original) || 'العنصر ده'
@@ -194,11 +230,12 @@ function ItemCard({ config, row, index, count, companyId, nextOrder, moving, onM
       const res = await supabase.from(config.table).delete().eq('id', row.id).select('id')
       if (res.error) throw res.error
       if (!res.data?.length) throw new Error('permission')
-      if (config.hasImage && row.image_path) {
-        const rm = await supabase.storage.from(IMAGES_BUCKET).remove([row.image_path])
-        if (rm.error) console.warn('[admin] could not delete image', row.image_path, rm.error)
+      const paths = storedPaths(row)
+      if (paths.length) {
+        const rm = await supabase.storage.from(IMAGES_BUCKET).remove(paths)
+        if (rm.error) console.warn('[admin] could not delete images', paths, rm.error)
       }
-      clearPreview()
+      clearAll()
       toast('اتمسح ✓')
       onChanged()
     } catch (e) {
@@ -249,11 +286,15 @@ function ItemCard({ config, row, index, count, companyId, nextOrder, moving, onM
         </div>
       )}
 
+      {hasGallery && (
+        <GalleryField photos={draft.photos} onChange={setPhotos} disabled={saving} onBusy={setPreparing} />
+      )}
+
       <Fields draft={draft} set={set} />
 
       <div className="adm-item-actions">
         <button className="adm-btn adm-btn-primary" onClick={save} disabled={saving || preparing || (!dirty && !isNew)}>
-          {saving ? 'جاري الحفظ…' : isNew ? '✓ إضافة' : '✓ حفظ'}
+          {saving ? (newPhotos ? 'جاري رفع الصور…' : 'جاري الحفظ…') : isNew ? '✓ إضافة' : '✓ حفظ'}
         </button>
         {dirty && !isNew && (
           <button className="adm-btn adm-btn-ghost" onClick={undo} disabled={saving}>تراجع</button>

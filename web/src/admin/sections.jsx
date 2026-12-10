@@ -1,3 +1,4 @@
+import { photosFromRow } from './GalleryField'
 import ListEditor from './ListEditor'
 import { BiField, IconPicker, TextField } from './fields'
 
@@ -58,10 +59,13 @@ const projectsConfig = {
   hint: 'أول مشروع بيظهر كبير في الموقع. الصور بتتصغّر لوحدها قبل الرفع.',
   addLabel: 'إضافة مشروع',
   emptyText: 'مفيش مشاريع. دوس "إضافة مشروع".',
-  hasImage: true,
-  empty: () => ({ title: E(), category: E(), image_path: null, file: null, preview: null }),
-  fromRow: (r) => ({ title: bi(r, 'title'), category: bi(r, 'category'), image_path: r.image_path, file: null, preview: null }),
-  toRow: (d) => ({ ...cols(d, 'title'), ...cols(d, 'category'), image_path: d.image_path || null }),
+  hasGallery: true,
+  empty: () => ({ title: E(), category: E(), photos: [] }),
+  fromRow: (r) => ({ title: bi(r, 'title'), category: bi(r, 'category'), photos: photosFromRow(r) }),
+  toRow: (d) => {
+    const images = d.photos.filter((p) => p.path).map((p) => p.path)
+    return { ...cols(d, 'title'), ...cols(d, 'category'), images, image_path: images[0] || null }
+  },
   validate: (d) => (!filled(d.title) || !filled(d.category) ? 'اكتب اسم المشروع ونوعه بالعربي والإنجليزي.' : null),
   label: (d) => d.title.ar,
   Fields: ({ draft, set }) => (

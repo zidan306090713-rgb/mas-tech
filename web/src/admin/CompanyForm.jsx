@@ -133,9 +133,9 @@ export default function CompanyForm({ companyId }) {
   return (
     <>
       <Section title="📝 النصوص" hint="كل نص ليه خانة عربي وخانة إنجليزي، والاتنين لازم يتملوا.">
-        <BiField label="العنوان الكبير" hint="أول جملة كبيرة في أول الصفحة" {...text('headline')} />
-        <BiField label="الجزء الملوّن من العنوان" hint="الكلام الملوّن اللي بييجي بعد العنوان الكبير" {...text('highlight')} />
-        <BiField label="المقدمة" hint="الفقرة اللي تحت العنوان الكبير" multiline {...text('intro')} />
+        <BiField label="الجملة الرئيسية" hint="الجملة اللي تحت اسم الشركة في أول الصفحة" {...text('headline')} />
+        <BiField label="الجزء الملوّن" hint="الكلام الملوّن اللي بييجي بعد الجملة الرئيسية" {...text('highlight')} />
+        <BiField label="المقدمة" hint="الفقرة اللي تحت الجملة الرئيسية" multiline {...text('intro')} />
         <BiField label="من نحن" hint="الفقرة اللي في قسم (من نحن)" multiline {...text('about')} />
         <BiField label="السطر اللي تحت اللوجو" hint="بيظهر في آخر الصفحة تحت اللوجو" {...text('tagline')} />
       </Section>

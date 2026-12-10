@@ -4,6 +4,7 @@ import { fetchSiteData, readCache, writeCache } from './data/siteData'
 import { supabase } from './lib/supabase'
 import { ui } from './i18n'
 import { Icon } from './icons'
+import ProjectsGrid from './ProjectGallery'
 
 const params = new URLSearchParams(window.location.search)
 
@@ -295,19 +296,7 @@ function Site({ companies }) {
               <span className="eyebrow">{t.projectsEyebrow}</span>
               <h2 className="h2">{t.projectsTitle}</h2>
             </div>
-            <div className="projects">
-              {c.projects.map((p, i) => (
-                <article className={`project reveal ${i === 0 ? 'featured' : ''}`} style={delay(i)} key={i}>
-                  {p.image
-                    ? <img src={p.image} alt={tr(p.title)} loading="lazy" />
-                    : <div className="project-ph"><Icon n={c.services.length ? c.services[i % c.services.length].icon : 'building'} s={i === 0 ? 96 : 64} /></div>}
-                  <div className="project-overlay">
-                    <span className="tag">{tr(p.category)}</span>
-                    <h3>{tr(p.title)}</h3>
-                  </div>
-                </article>
-              ))}
-            </div>
+            <ProjectsGrid c={c} tr={tr} delay={delay} lang={lang} />
           </div>
         </section>
 

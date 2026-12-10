@@ -1,21 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 20 600 430">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="35 12 1145 992" width="1145" height="992">
   <defs>
-    <clipPath id="top"><rect x="0" y="0" width="600" height="262"/></clipPath>
-    <clipPath id="bot"><rect x="0" y="262" width="600" height="200"/></clipPath>
-    <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#c9a227"/><stop offset=".5" stop-color="#f0d27a"/><stop offset="1" stop-color="#9c7a12"/></linearGradient>
-    <path id="gear" fill-rule="evenodd" d="M430,262L428.6,281L447.6,288.6L441.1,312.8L420.9,309.9L412.6,327L401.9,342.7L414.6,358.8L396.8,376.6L380.7,363.9L365,374.6L347.9,382.9L350.8,403.1L326.6,409.6L319,390.6L300,392L281,390.6L273.4,409.6L249.2,403.1L252.1,382.9L235,374.6L219.3,363.9L203.2,376.6L185.4,358.8L198.1,342.7L187.4,327L179.1,309.9L158.9,312.8L152.4,288.6L171.4,281L170,262L171.4,243L152.4,235.4L158.9,211.2L179.1,214.1L187.4,197L198.1,181.3L185.4,165.2L203.2,147.4L219.3,160.1L235,149.4L252.1,141.1L249.2,120.9L273.4,114.4L281,133.4L300,132L319,133.4L326.6,114.4L350.8,120.9L347.9,141.1L365,149.4L380.7,160.1L396.8,147.4L414.6,165.2L401.9,181.3L412.6,197L420.9,214.1L441.1,211.2L447.6,235.4L428.6,243Z M194,262a106,106 0 1,0 212,0a106,106 0 1,0 -212,0Z"/>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C8141D"/><stop offset="0.45" stop-color="#E4252E"/><stop offset="1" stop-color="#A20C14"/></linearGradient>
+    <linearGradient id="brown" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A5238"/><stop offset="0.5" stop-color="#644430"/><stop offset="1" stop-color="#4E3322"/></linearGradient>
+    <linearGradient id="bolt" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B00E16"/><stop offset="0.35" stop-color="#E8303A"/><stop offset="0.55" stop-color="#C8121C"/><stop offset="1" stop-color="#E02630"/></linearGradient>
+    <linearGradient id="goldLine" x1="0" x2="1"><stop offset="0" stop-color="#C9A55C"/><stop offset="0.5" stop-color="#E2C27E"/><stop offset="1" stop-color="#C9A55C"/></linearGradient>
+    <linearGradient id="goldFace" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6BE60"/><stop offset="0.6" stop-color="#C99A3C"/><stop offset="1" stop-color="#B0832E"/></linearGradient>
+    <linearGradient id="goldThin" x1="0" x2="1"><stop offset="0" stop-color="#E9C36A"/><stop offset="1" stop-color="#C8983C"/></linearGradient>
+    <linearGradient id="bronze" x1="0" x2="1"><stop offset="0" stop-color="#8A5E34"/><stop offset="1" stop-color="#6E4826"/></linearGradient>
+    <linearGradient id="grayDark" x1="0" x2="1"><stop offset="0" stop-color="#6E6155"/><stop offset="1" stop-color="#5C5148"/></linearGradient>
+    <linearGradient id="grayLight" x1="0" x2="1"><stop offset="0" stop-color="#848484"/><stop offset="1" stop-color="#6A6A6A"/></linearGradient>
+    <clipPath id="clipTop"><rect x="0" y="0" width="1180" height="522"/></clipPath>
+    <clipPath id="clipBottom"><rect x="0" y="712" width="1180" height="300"/></clipPath>
+    <path id="tooth" d="M 558 290 Q 558 286 562 286 H 622 Q 626 286 626 290 L 636 352 H 548 Z"/>
+    <g id="gear">
+      <circle cx="592" cy="612" r="236" fill="none" stroke-width="78"/>
+      <use href="#tooth"/>
+      <use href="#tooth" transform="rotate(30 592 612)"/>
+      <use href="#tooth" transform="rotate(60 592 612)"/>
+      <use href="#tooth" transform="rotate(90 592 612)"/>
+      <use href="#tooth" transform="rotate(120 592 612)"/>
+      <use href="#tooth" transform="rotate(150 592 612)"/>
+      <use href="#tooth" transform="rotate(180 592 612)"/>
+      <use href="#tooth" transform="rotate(210 592 612)"/>
+      <use href="#tooth" transform="rotate(240 592 612)"/>
+      <use href="#tooth" transform="rotate(270 592 612)"/>
+      <use href="#tooth" transform="rotate(300 592 612)"/>
+      <use href="#tooth" transform="rotate(330 592 612)"/>
+    </g>
   </defs>
-  <use href="#gear" xlink:href="#gear" fill="#d62828" clip-path="url(#top)"/>
-  <use href="#gear" xlink:href="#gear" fill="#6b3a1e" clip-path="url(#bot)"/>
-  <rect x="236" y="40" width="60" height="205" fill="url(#g1)"/>
-  <rect x="236" y="40" width="16" height="205" fill="#9c7a12" opacity=".5"/>
-  <rect x="296" y="92" width="52" height="153" fill="#5a5a5a"/>
-  <rect x="296" y="92" width="13" height="153" fill="#3a3a3a"/>
-  <rect x="348" y="138" width="32" height="107" fill="url(#g1)"/>
-  <path d="M276,55V235M287,55V235M322,105V235M333,105V235M358,150V235" stroke="#fff" stroke-width="3" opacity=".7"/>
-  <path fill="#d62828" stroke="#fff" stroke-width="4" stroke-linejoin="round" d="M434,96 L318,258 L350,258 L186,448 L302,276 L266,276 L378,96 Z"/>
-  <rect x="20" y="222" width="560" height="78" fill="#fff"/>
-  <rect x="20" y="218" width="560" height="7" rx="3.5" fill="#c9a227"/>
-  <rect x="20" y="298" width="560" height="7" rx="3.5" fill="#c9a227"/>
-  <text x="300" y="287" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="74" fill="#161616" textLength="500" lengthAdjust="spacingAndGlyphs">ELALAMIA</text>
+  <g stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round">
+    <polygon points="489,58 529,50 529,400 489,400" fill="url(#goldThin)"/>
+    <polygon points="531,30 569,24 569,400 531,400" fill="url(#bronze)"/>
+    <polygon points="569,24 648,72 648,166 569,194" fill="url(#goldFace)"/>
+    <polygon points="571,202 614,186 614,400 571,400" fill="url(#goldThin)"/>
+    <polygon points="616,182 646,172 646,400 616,400" fill="url(#grayDark)"/>
+    <polygon points="646,172 706,210 706,400 646,400" fill="url(#grayLight)"/>
+    <polygon points="461,262 489,252 489,400 461,400" fill="url(#grayDark)"/>
+    <polygon points="489,252 546,274 546,400 489,400" fill="url(#grayLight)"/>
+  </g>
+  <g clip-path="url(#clipTop)" fill="url(#red)" stroke="url(#red)"><use href="#gear" transform="rotate(15 592 612)"/></g>
+  <g clip-path="url(#clipBottom)" fill="url(#brown)" stroke="url(#brown)"><use href="#gear" transform="rotate(15 592 612)"/></g>
+  <g fill="none" stroke="url(#goldLine)" stroke-width="9" stroke-linecap="round">
+    <path d="M 50 522 H 405 Q 432 522 448 508 A 180 180 0 0 1 736 508 Q 752 522 779 522 H 880"/>
+    <path d="M 70 712 H 405 Q 432 712 448 726 A 180 180 0 0 0 736 726 Q 752 712 779 712 H 1165"/>
+  </g>
+  <polygon points="750,256 632,522 556,522" fill="url(#bolt)"/>
+  <polygon points="505,712 606,712 398,996" fill="url(#bolt)"/>
+  <text x="612" y="662" text-anchor="middle" font-family="Arial Black, Roboto, Arial, Helvetica, sans-serif" font-weight="900" font-size="138" fill="#0E0E0E" textLength="955" lengthAdjust="spacingAndGlyphs">ELALAMIA</text>
 </svg>
