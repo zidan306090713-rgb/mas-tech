@@ -31,10 +31,10 @@ export const companies = {
       { value: '24/7', label: { ar: 'دعم وصيانة', en: 'Support & maintenance' } },
     ],
     services: [
+      { icon: 'building', title: { ar: 'تكييف مركزي', en: 'Central AC' }, text: { ar: 'حلول تكييف مركزي للشركات والمولات.', en: 'Central AC solutions for offices and malls.' } },
       { icon: 'install', title: { ar: 'توريد وتركيب', en: 'Supply & Installation' }, text: { ar: 'توريد وتركيب كل أنواع التكييفات بأعلى جودة.', en: 'Supplying and installing all AC types with top quality.' } },
       { icon: 'shield', title: { ar: 'صيانة دورية', en: 'Maintenance' }, text: { ar: 'صيانة وتنظيف دوري يطوّل عمر الجهاز.', en: 'Regular service and cleaning that extends unit life.' } },
       { icon: 'snow', title: { ar: 'شحن فريون', en: 'Freon Recharge' }, text: { ar: 'كشف تسريب وشحن فريون أصلي.', en: 'Leak detection and genuine freon recharge.' } },
-      { icon: 'building', title: { ar: 'تكييف مركزي', en: 'Central AC' }, text: { ar: 'حلول تكييف مركزي للشركات والمولات.', en: 'Central AC solutions for offices and malls.' } },
     ],
     brands: ['Carrier', 'Sharp', 'LG', 'Midea', 'Daikin', 'Gree'],
     projects: [
@@ -73,9 +73,9 @@ export const companies = {
       { value: '100%', label: { ar: 'التزام بالمواعيد', en: 'On-time delivery' } },
     ],
     services: [
+      { icon: 'factory', title: { ar: 'تكييف مركزي و VRF', en: 'Central & VRF' }, text: { ar: 'أنظمة تكييف مركزي للمباني والمصانع.', en: 'Central systems for buildings and factories.' } },
       { icon: 'crane', title: { ar: 'مقاولات عامة', en: 'General Contracting' }, text: { ar: 'تنفيذ مشاريع إنشائية بجودة عالية.', en: 'High-quality construction projects.' } },
       { icon: 'bolt', title: { ar: 'أعمال كهربائية', en: 'Electrical Works' }, text: { ar: 'تأسيس وتشطيب الأعمال الكهربائية.', en: 'Electrical installation and finishing.' } },
-      { icon: 'factory', title: { ar: 'تكييف مركزي و VRF', en: 'Central & VRF' }, text: { ar: 'أنظمة تكييف مركزي للمباني والمصانع.', en: 'Central systems for buildings and factories.' } },
       { icon: 'contract', title: { ar: 'عقود صيانة', en: 'Maintenance Contracts' }, text: { ar: 'عقود صيانة سنوية للشركات.', en: 'Annual maintenance contracts for companies.' } },
     ],
     brands: ['Carrier', 'Trane', 'Daikin', 'York', 'Schneider', 'ABB'],
