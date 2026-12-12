@@ -48,7 +48,7 @@ export const companies = {
     id: 'elalamia',
     name: 'ELALAMIA',
     logo: '/logos/elalamia.svg',
-    icon: '/logos/elalamia-icon.svg',
+    icon: '/logos/elalamia.svg',
     colors: { primary: '#d62828', dark: '#2b2b2b', accent: '#e0b84a', secondary: '#c9a227' },
     phone: '201009359512',
     whatsapp: '201009359512',
