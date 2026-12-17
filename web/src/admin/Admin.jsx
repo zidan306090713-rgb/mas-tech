@@ -3,6 +3,7 @@ import { supabase } from '../lib/supabase'
 import { companies } from '../data/companies'
 import { Icon } from '../icons'
 import CompanyForm from './CompanyForm'
+import PasswordDialog from './PasswordDialog'
 import { ProjectsEditor, ServicesEditor, StatsEditor } from './sections'
 import { ToastContext, confirmLeave, hasUnsaved } from './state'
 import { arabicError } from './utils'
@@ -164,6 +165,7 @@ function Dashboard({ email, onSignOut }) {
   const [companyId, setCompanyId] = useState('mastech')
   const [tab, setTab] = useState('texts')
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'light')
+  const [passwordOpen, setPasswordOpen] = useState(false)
   const c = companies[companyId]
 
   useEffect(() => {
@@ -201,9 +203,12 @@ function Dashboard({ email, onSignOut }) {
             <Icon n={theme === 'dark' ? 'sun' : 'moon'} s={18} />
           </button>
           <a className="adm-btn adm-btn-ghost" href={`/?c=${companyId}`} target="_blank" rel="noopener noreferrer">افتح الموقع ↗</a>
+          <button className="adm-btn adm-btn-ghost" onClick={() => setPasswordOpen(true)}>كلمة المرور</button>
           <button className="adm-btn adm-btn-ghost" onClick={onSignOut}>خروج</button>
         </div>
       </header>
+
+      {passwordOpen && <PasswordDialog email={email} onClose={() => setPasswordOpen(false)} />}
 
       <main className="adm-main">
         <div className="adm-switch" role="tablist" aria-label="الشركة">

@@ -156,3 +156,10 @@ html:has(.adm-savebar) { scroll-padding-bottom: 150px; }
   .adm-savebar > div { width: 100%; }
   .adm-savebar .adm-btn { flex: 1; }
 }
+
+/* ---- Change password dialog ---- */
+.adm-dialog { width: min(440px, calc(100% - 24px)); margin: auto; padding: 24px; border: 1px solid var(--border); border-radius: 24px; background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+.adm-dialog::backdrop { background: rgba(0,0,0,.5); }
+.adm-dialog h2 { font-size: 1.3rem; }
+.adm-show-pass { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 700; cursor: pointer; }
+.adm .adm-show-pass input { width: 20px; min-height: 20px; height: 20px; padding: 0; accent-color: var(--primary); }
